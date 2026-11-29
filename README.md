@@ -19,7 +19,7 @@ T4  整合包与模组合并       需要懂 Java / 字节码 / 构建
 | [`skills/tier2-remote-automation/`](skills/tier2-remote-automation/) | SSH 隧道、跨系统脚本陷阱、计划任务、双系统启动 |
 | [`skills/tier3-minecraft-server-ops/`](skills/tier3-minecraft-server-ops/) | NeoForge 服务端、mods 一致性、Chunky A/B、RCON、systemd |
 | [`skills/tier4-modpack-merge/`](skills/tier4-modpack-merge/) | 多模组真合并进单一 jar + A/B 性能验证 |
-
+| [skills/coo-mc-kb/](skills/coo-mc-kb/) | Minecraft 1.21.1 Mojmap 知识库（文档+脚本；索引数据见 Releases） |
 入口文档：[`skills/_shared/README.md`](skills/_shared/README.md)
 
 ## 共享脚本资产
