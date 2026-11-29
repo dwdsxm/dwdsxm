@@ -1,0 +1,17 @@
+# Optional: start the server only when GRUB was chosen with a kernel flag.
+# 1. Add a GRUB menuentry that passes: aevopt.server=1
+# 2. Install this unit as <name>-boot-start.service and ENABLE it
+# 3. DISABLE the minecraft service itself (so plain boots do not start it)
+# /etc/systemd/system/<name>-boot-start.service
+[Unit]
+Description=Start Minecraft only when booted with aevopt.server=1
+After=network-online.target NetworkManager-wait-online.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'if grep -q "aevopt.server=1" /proc/cmdline; then systemctl start minecraft-<name>.service; else echo "boot flag not set, skip"; fi'
+
+[Install]
+WantedBy=multi-user.target

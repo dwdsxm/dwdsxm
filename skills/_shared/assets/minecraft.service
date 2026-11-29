@@ -1,0 +1,21 @@
+# /etc/systemd/system/minecraft-<name>.service
+[Unit]
+Description=Minecraft dedicated server
+After=network-online.target NetworkManager-wait-online.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<linux-user>
+Group=<linux-user>
+WorkingDirectory=/home/<linux-user>/mc
+ExecStart=/usr/bin/java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.268/unix_args.txt nogui
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=180
+KillSignal=SIGINT
+StandardOutput=append:/home/<linux-user>/mc/run.log
+StandardError=append:/home/<linux-user>/mc/run.log
+
+[Install]
+WantedBy=multi-user.target

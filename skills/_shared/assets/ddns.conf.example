@@ -1,0 +1,4 @@
+# ddns.conf - read by ddns-selfheal.ps1
+# Get the token at https://www.duckdns.org (top of the page after login)
+domain=your-name
+token=
