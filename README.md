@@ -51,6 +51,28 @@ T4  整合包与模组合并       需要懂 Java / 字节码 / 构建
 
 判断用户在哪一层，只加载对应那一层——**不要给非程序员看 T3/T4 的细节**。
 
+> 本仓库是**面向发布**的四层包；日常会话里另有一套**用户级技能**（`~/.dsh/skills/`）自动加载，
+> 目前有 `mc-server-ops`（RCON + SSH 生命周期）和 `mod-sourcing`（Modrinth/GitHub/一致性检查）。
+> 两者职责不同：四层包给读者，用户级技能给当前 Agent 直接调用；新增能力时先判断该进哪一边。
+
+## 仓库自检（CI）
+
+推送时自动跑三项检查（`.github/workflows/validate.yml`）：
+
+| 检查 | 脚本 | 失败条件 |
+|---|---|---|
+| SKILL.md frontmatter | `scripts/validate-frontmatter.py` | 缺 `name`/`description`、`name` 与目录名不符、用 tab 缩进 |
+| 敏感信息 | `scripts/pii-scan.py` | 私钥、GitHub Token、明文 token/密码、非 noreply 邮箱 |
+| PowerShell 语法 | `scripts/check-powershell.ps1` | 任一 `.ps1` 解析报错 |
+
+本地跑同一条命令即可：
+```bash
+python scripts/validate-frontmatter.py
+python scripts/pii-scan.py
+pwsh -File scripts/check-powershell.ps1
+```
+公网 IP、DuckDNS 域名、内网网段属于**有意公开**的信息，扫描只提示不阻断。
+
 ## 关于 MCP
 
 不建议把这些包成 MCP：它们本质是「判断 + 流程 + 脚本」，没有跨请求状态。
